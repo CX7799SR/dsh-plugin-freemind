@@ -1,0 +1,9 @@
+# dsh-plugin-freemind 的 bundle 配置层：装进 profile 后生效。
+# 行 id 同时是设置命名空间 id，必须和 package.json 的 name、index.js 的 name 一致。
+- insert:
+    - id: dsh-plugin-freemind
+      name: dsh-plugin-freemind
+      config:
+        fmPath: ''        # 留空 = 默认 ~/.freemind/fm.py
+        pythonPath: ''    # 留空 = Windows 用 python，其他系统用 python3
+        timeoutMs: 180000
