@@ -25,7 +25,7 @@ FreeMind（fm.py）已经把 20+ 个免费 Provider 聚合成一条自动降级�
 
 ## 前置条件
 
-1. **Node.js 22+**（DeepSeek Harness 运行环境）
+1. **Node.js 24.22.3+**（`@deepseek-ai/dsh-tools@0.3.0-rc.4` 要求的运行环境；已在 v24.22.3 实测通过）
 2. **FreeMind** 已配置好：`C:\Users\<你>\.freemind\fm.py` + 同目录 `keys.json`
    - 下载 / 说明：<https://github.com/CX7799SR/free-mind>
    - 自检：`python fm.py doctor` 能看到可用通道即可
@@ -101,6 +101,8 @@ node test/smoke.mjs
 ```
 
 `smoke.mjs` 用模拟的 Cordis 上下文验证：4 个工具注册成功、参数校验生效、真实调用 `fm.py stats`、缺失 fm.py 时有明确报错。
+
+**验证记录（2026-12-24，Node v24.22.3）**：全套宿主依赖（`@deepseek-ai/dsh-tools@0.3.0-rc.4`、`cordis@~4.2.1`、`schemastery`）正常加载；`smoke.mjs` 全绿；真实调用 `freemind_task(task: "polish")` 经免费通道 `bupt:qwen3.8-27b` 返回，0 积分。剩余未覆盖项：尚未在完整 `dsh` CLI 进程中加载 `cordis.patch.yml` bundle（本机无 dsh CLI 可执行文件）。
 
 ## Roadmap
 
